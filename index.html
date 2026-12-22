@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <h2 class="logo">
+          Resume<br />
+          Builder
+        </h2>
+
+        <nav>
+          <a href="#personal">
+            <i class="fa-solid fa-user"></i> Personal Info
+          </a>
+
+          <a href="#education">
+            <i class="fa-solid fa-graduation-cap"></i> Education
+          </a>
+
+          <a href="#experience">
+            <i class="fa-solid fa-briefcase"></i> Experience
+          </a>
+
+          <a href="#projects"> <i class="fa-solid fa-folder"></i> Projects </a>
+
+          <a href="#skill-section">
+            <i class="fa-solid fa-list-check"></i> Skills
+          </a>
+
+          <a href="#resume-preview">
+            <i class="fa-solid fa-eye"></i> Preview
+          </a>
+
+          <a href="#download">
+            <i class="fa-solid fa-download"></i> Download PDF
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="page-heading">
+            <h1>Resume Builder</h1>
+            <p>Create a professional resume in minutes</p>
+          </div>
+
+          <div class="toolbar" id="settings">
+            <div class="template-controls" id="template">
+              <button type="button" class="active">Template-1</button>
+              <button type="button">Template-2</button>
+            </div>
+
+            <label for="font-select">
+              Font:
+              <select id="font-select">
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Verdana">Verdana</option>
+              </select>
+            </label>
+
+            <label for="accent-color">
+              Accent:
+              <input type="color" id="accent-color" value="#2457A7" />
+            </label>
+
+            <button type="button" id="download-btn">Download PDF</button>
+          </div>
+        </header>
+
+        <div class="workplace">
+          <section class="editor" id="editor">
+            <div class="editor-section" id="personal">
+              <h2>Personal Information</h2>
+
+              <div class="form-grid">
+                <label>
+                  Full Name
+                  <input
+                    type="text"
+                    id="full-name"
+                    placeholder="Your full name"
+                  />
+                </label>
+
+                <label>
+                  Email
+                  <input type="email" id="email" placeholder="Your email" />
+                </label>
+
+                <label>
+                  Phone
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Your phone number"
+                  />
+                </label>
+
+                <label>
+                  Location
+                  <input
+                    type="text"
+                    id="location"
+                    placeholder="City, Country"
+                  />
+                </label>
+
+                <label>
+                  LinkedIn
+                  <input type="text" id="linkedin" placeholder="LinkedIn URL" />
+                </label>
+
+                <label>
+                  GitHub
+                  <input type="text" id="github" placeholder="GitHub URL" />
+                </label>
+              </div>
+            </div>
+
+            <div class="editor-section" id="education">
+              <h2>Education</h2>
+              <div id="education-fields">
+                <div class="entry">
+                  <label>
+                    Institution name
+                    <input type="text" placeholder="Institution name" />
+                  </label>
+                  <label>
+                    Degree/Course
+                    <input type="text" placeholder="Degree / Course" />
+                  </label>
+                  <div class="start-end-year">
+                    <label>
+                      Start year
+                      <input type="text" placeholder="Start year" />
+                    </label>
+                    <label>
+                      End year
+                      <input type="text" placeholder="End year" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="entry-actions">
+                <button type="button" class="add-btn" id="add-education">
+                  + Add Education
+                </button>
+
+                <button
+                  type="button"
+                  class="remove-btn"
+                  id="remove-education"
+                  aria-label="Remove last education entry"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="editor-section" id="experience">
+              <h2>Experience</h2>
+
+              <div id="experience-fields">
+                <div class="entry">
+                  <label>
+                    Job Title
+                    <input type="text" placeholder="Job Title" />
+                  </label>
+
+                  <label>
+                    Company Name
+                    <input type="text" placeholder="Company Name" />
+                  </label>
+                  <label>
+                    Duration
+                    <input type="text" placeholder="Duration" />
+                  </label>
+                  <textarea
+                    placeholder="Describe your responsibilities"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="entry-actions">
+                <button type="button" class="add-btn" id="add-experience">
+                  + Add Experience
+                </button>
+
+                <button
+                  type="button"
+                  class="remove-btn"
+                  id="remove-experience"
+                  aria-label="Remove last experience entry"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="editor-section" id="projects"> 
+              <h2>Projects</h2>
+
+              <div id="project-fields">
+                <div class="entry">
+                  <label>
+                    Project Name
+                    <input type="text" placeholder="Project name" />
+                  </label>
+
+                  <textarea placeholder="Describe your project"></textarea>
+                </div>
+              </div>
+
+              <div class="entry-actions">
+                <button type="button" class="add-btn" id="add-project">
+                  + Add Project
+                </button>
+
+                <button
+                  type="button"
+                  class="remove-btn"
+                  id="remove-project"
+                  aria-label="Remove last project"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="editor-section" id="skill-section">
+              <h2>Skills</h2>
+
+              <div id="skills-fields">
+                <input
+                  type="text"
+                  id="skills"
+                  placeholder="Enter skills separated by commas"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="preview-area">
+            <div class="resume" id="resume-preview">
+              <div class="resume-header">
+                <div>
+                  <h1 id="preview-name">Your Name</h1>
+                  <p id="preview-location">Your Location</p>
+                </div>
+
+                <div class="contact-details">
+                  <p id="preview-email">Email address</p>
+                  <p id="preview-phone">Phone number</p>
+                  <p id="preview-linkedin">LinkedIn</p>
+                  <p id="preview-github">GitHub</p>
+                </div>
+              </div>
+
+              <div class="resume-section">
+                <h2>Education</h2>
+                <div id="preview-education">
+                  <p>Your education details will appear here.</p>
+                </div>
+              </div>
+
+              <div class="resume-section">
+                <h2>Experience</h2>
+                <div id="preview-experience">
+                  <p>Your experience will appear here.</p>
+                </div>
+              </div>
+
+              <div class="resume-section">
+                <h2>Projects</h2>
+                <div id="preview-projects">
+                  <p>Your projects will appear here.</p>
+                </div>
+              </div>
+
+              <div class="resume-section">
+                <h2>Skills</h2>
+                <div id="preview-skills">Your skills will appear here.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
